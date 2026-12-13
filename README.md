@@ -4,6 +4,8 @@ Yitzchak Shmalo
 
 Gusev, Golikov and Yarotsky study gradient flow for deep linear networks started from a small Gaussian initialization, and note that recovery of the target is not established for three or more factors. Let three real 2×2 matrices follow Euclidean gradient flow for the squared Frobenius distance of their product to diag(2,1). The product converges to the target for Lebesgue-almost every initialization, so recovery holds with probability one for independent Gaussian entries of every positive variance. The same proof applies to every 2×2 target with distinct nonzero singular values. The rank-one limits are non-strict saddles; near them the center dynamics is, to leading order, the gradient flow of the product of three scalar coordinates.
 
+DOI: [10.5281/zenodo.25151634](https://doi.org/10.5281/zenodo.25151634) (all versions; this version [10.5281/zenodo.25157117](https://doi.org/10.5281/zenodo.25157117))
+
 ## Files
 
 - `almost-sure-recovery-in-depth-three-matrix-factorization-of-size-two.tex`, `almost-sure-recovery-in-depth-three-matrix-factorization-of-size-two.pdf`: the paper.

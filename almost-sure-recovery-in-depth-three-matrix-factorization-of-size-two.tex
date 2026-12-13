@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{Almost-sure recovery in depth-three matrix factorization of size two}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gusev, Golikov and Yarotsky observed that for deep linear networks of depth at least three, trained by gradient flow
+from a small Gaussian initialization, global convergence of the end-to-end matrix is not known, and they leave recovery
+open in general. We settle a first case of size two. Let three real \(2\times 2\)
+matrices follow Euclidean gradient flow for the squared Frobenius distance of their product to \(\diag(2,1)\). Then
+the product converges to the target for Lebesgue-almost every initialization, so recovery holds with probability one
+for independent Gaussian entries of every positive variance. The same proof applies to every \(2\times2\) target with
+distinct nonzero singular values. The proof rules out the rank-one limits, which are
+non-strict saddles: near them the center dynamics is, to leading order, the gradient flow of a product of three scalar
+coordinates.
+\end{abstract}
+
+\noindent\textbf{Keywords:} deep linear networks, matrix factorization, gradient flow, non-strict saddles, center manifolds.\\
+\textbf{MSC 2020:} 37N40, 68T07, 34D20, 90C26.
+
+\begin{theorem}\label{thm:main}
+Let \(A,B,C\in\R^{2\times2}\), \(P=CBA\), \(T=\diag(2,1)\), and
+\(F(A,B,C)=\|P-T\|_F^2/2\), where \(\|\cdot\|_F\) is the Frobenius norm.
+For Lebesgue-almost every initial triple, its Euclidean gradient flow for
+\(F\) satisfies \(P(t)\to T\) as \(t\to\infty\).
+\end{theorem}
+
+\paragraph{Context.}
+Bah, Rauhut, Terstiege and Westdickenberg prove that the factors converge and that, for almost every initialization,
+the limiting product is a global minimizer of the loss restricted to the matrices of its limiting rank
+\cite[Theorems 5 and 39]{bah}. For two factors the limiting rank is maximal; for three or more they conjecture that
+it is maximal for almost every initialization and leave this open \cite[Section 6]{bah}. Nguegnang, Rauhut and
+Terstiege prove the corresponding statements for gradient descent, again with a limiting rank that is not determined
+for three or more factors \cite{nrt}. Achour, Malgouyres and Gerchinovitz characterize which critical points are
+global minimizers, strict saddles and non-strict saddles, and exhibit large sets of non-strict saddles \cite{achour};
+these are the points at which the strict-saddle argument gives no information. Gusev, Golikov and Yarotsky study
+gradient flow from the initialization \(W_\ell(0)=\sigma G_\ell\) with independent standard Gaussian entries, prove
+recovery under spectral alignment, and note that recovery of the Gaussian trajectory is not established for three or
+more factors \cite[Appendix B.3]{gusev}. Theorem~\ref{thm:main} settles this for three factors of size two and the
+target \(\diag(2,1)\): the recovery probability equals one for every \(\sigma>0\), so in particular its limit as
+\(\sigma\downarrow0\) is one. The proof below treats the nonglobal limits in the setting of Theorem~\ref{thm:main}.
+
+\section{Reduction to rank-one factorizations}
+Apply \cite[Theorems 5, 28 and 39]{bah} with input data \(I_2\), the
+\(2\times2\) identity, and output data \(T\). The input covariance is
+\(I_2\), the effective target is \(T\), and the smallest layer dimension
+is two. Every solution exists for all forward time and converges to a
+critical point \cite[Theorem 5]{bah}. For almost every initial triple, the limiting Hessian
+is positive semidefinite, since the flow avoids strict saddles \cite[Theorem 28]{bah}, and the limiting product is one of
+\(0,2e_1e_1^\top,T\), where \(e_1,e_2\) are the standard vectors of
+\(\R^2\). Indeed, the unique best rank-one approximation is
+\(2e_1e_1^\top\). For a rank-one matrix \(a b^\top\) with \(\|b\|=1\),
+minimizing over \(a\) gives \(a=Tb\), and maximizing
+\(\|Tb\|^2=4b_1^2+b_2^2\) gives \(b=\pm e_1\).
+
+Write \(E=P-T\) and \(DP\) for the derivative of the product map.
+Let \(\langle\cdot,\cdot\rangle_F\) be the Frobenius inner product. For
+directions \(V,W\) in the factor space, the Hessian pairing is
+\[
+D^2F[V,W]=\langle DP[V],DP[W]\rangle_F+\langle E,D^2P[V,W]\rangle_F.
+\]
+A vector with zero quadratic form for a positive semidefinite Hessian
+pairs to zero with every vector. At a critical point with \(P=0\), the
+outer gradients \(B^\top C^\top E\) and \(E A^\top B^\top\) give
+\(CB=BA=0\) by invertibility of \(T\). Directions only in \(A\) or
+only in \(C\) then have zero quadratic form. Their mixed Hessian
+pairings force \(B=0\), since
+\(\langle T,\Delta C B\Delta A\rangle_F\) would otherwise be
+nonzero for some \(\Delta A,\Delta C\). Pairing an \(A\)-direction
+with a \(B\)-direction forces \(C=0\), and pairing a \(C\)-direction
+with a \(B\)-direction forces \(A=0\). In each case one can choose
+matrix units in the two directions to select a nonzero entry of the
+remaining matrix and a nonzero diagonal entry of \(T\).
+The differences \(B^\top B-AA^\top\) and \(C^\top C-BB^\top\) are
+constant along the flow \cite[Lemma~2(3)]{bah}. Convergence to the origin
+therefore requires \(\|B(0)\|_F^2-\|A(0)\|_F^2=0\), a nontrivial
+polynomial equation and hence a Lebesgue-null condition.
+
+Now suppose \(P=2e_1e_1^\top\) at a critical point with positive
+semidefinite Hessian. The outer gradients give \(BAe_2=0\) and
+\(e_2^\top CB=0\), so \(BA\) and \(CB\) each have rank one.
+Take a nonzero \(v\perp\operatorname{im}(BA)\). The direction
+\(\Delta C=e_2v^\top\) has \(DP=0\). Pairing with an arbitrary
+\(\Delta B\) forces \(v^\top\Delta B Ae_2=0\), hence \(Ae_2=0\).
+Likewise, for \(u\ne0\) in \(\ker(CB)\), the direction
+\(\Delta A=ue_2^\top\) has \(DP=0\). Pairing with all \(\Delta B\)
+forces \(e_2^\top C=0\). Thus \(A=a e_1^\top\), \(C=e_1 c^\top\)
+for nonzero \(a,c\in\R^2\) with \(c^\top Ba=2\).
+The pairing of the two directions just constructed is \(-v^\top Bu\).
+If \(B\) is invertible, this is nonzero. Indeed \(u\) is independent of
+\(a\) since \(CBa=2e_1\), and then \(Bu\) is independent of \(Ba\),
+which spans \(\operatorname{im}(BA)\). Consequently \(B\) has rank
+one as well.
+
+\section{Local center dynamics}
+Fix a factorization as in the last paragraph. In a neighborhood with
+\(P_{11}>1\), define
+\[
+ y=(P_{11}-2,P_{12},P_{21}),\qquad
+ d=(\det A,\det B,\det C),\qquad
+ p=P_{22}=\frac{y_2y_3+d_1d_2d_3}{2+y_1}.
+\]
+The expression for \(p\) uses multiplicativity of the determinant.
+In these variables,
+\begin{equation}\label{eq:loss}
+ F=\tfrac12+\tfrac12 |y|^2-p+\tfrac12 p^2 .
+\end{equation}
+Here and below \(|\cdot|\) is Euclidean length. The six differentials
+of \(y,d\) are independent at the factorization. In fact
+\((Dy_2,Dd_1)\) act on the second column of \(A\) alone.
+The first evaluates to \(2\) on the variation of that column by
+\(a\), and the second is a nonzero covector that vanishes on \(a\).
+Likewise \((Dy_3,Dd_3)\) act on the second row of \(C\) alone and
+are independent, by testing against the variation by \(c^\top\).
+The remaining pair \((Dy_1,Dd_2)\) acts on the complementary
+entries. Here \(Dd_2\) is nonzero since \(B\) has rank one and is
+supported on the entries of \(B\), while \(Dy_1\) is nonzero on the
+first column of \(A\). The three support spaces of these pairs are
+mutually orthogonal. Complete \((y,d)\) by six coordinates \(s\) to a
+smooth local chart \((s,d,y)\).
+
+All points in the chart with \(y=d=0\) are equilibria by
+\eqref{eq:loss}. Denote their manifold by \(S\). On \(S\), the
+factors have rank one because their determinants vanish and their
+product is nonzero. The second column of \(A\) must vanish, since
+it is a multiple of the first column and \(P_{12}=0\), \(P_{11}=2\).
+The same argument with rows gives a zero second row of \(C\).
+Hence the differential support calculation applies throughout \(S\).
+The quadratic term of \(F\) there is
+\(\tfrac12 |y|^2-y_2y_3/2\), positive definite in \(y\).
+Thus the linearization of \(-\nabla F\) has a nine-dimensional zero
+eigenspace \(\ker Dy\) and three strictly negative eigenvalues.
+The center manifold theorem \cite{carr} gives, since \(F\) is a polynomial, a local \(C^k\) invariant manifold for every fixed \(k\). We take \(k=6\),
+obtaining an invariant manifold \(\mathcal M\) tangent to \(\ker Dy\) at the
+base point, with graph \(y=h(s,d)\). It contains every sufficiently
+nearby equilibrium. To see this inclusion, in coordinates that
+straighten the graph, the transverse equation has the form
+\(\dot v=Lv+O(\varepsilon |v|)\), where \(L\) is the negative
+linear block and \(\varepsilon\) is arbitrarily small in a small
+neighborhood. An equilibrium must have \(v=0\).
+At every nearby point of \(S\), the tangent space of \(\mathcal M\)
+is invariant under the linearization and transverse to its negative
+eigenspace. The spectral projection onto the negative eigenspace is
+a polynomial in the symmetric linearization, so it maps that
+tangent space into itself. Transversality then implies
+\(T\mathcal M=\ker Dy\) at those points. In particular
+\(h(s,0)=0\) and \(D_dh(s,0)=0\).
+
+On \(\mathcal M\), \eqref{eq:loss} now yields
+\[
+ F|_{\mathcal M}=\tfrac12-\tfrac12 d_1d_2d_3+O(|d|^4).
+\]
+The restricted flow is the negative gradient of this restriction
+for the induced Euclidean metric. At \(S\) the inverse metric
+block corresponding to \(d\) is diagonal. Its entries
+\(\lambda_i(s)\) are the squared lengths of the projections of
+\(\nabla d_i\) onto \(\ker Dy\). The support and independence of the
+three pairs of differentials imply orthogonality and
+\(\lambda_i(s)>0\).
+Set \(x_i=d_i/\sqrt{\lambda_i(s)}\) and
+\(k(s)=\sqrt{\lambda_1(s)\lambda_2(s)\lambda_3(s)}/2\).
+The restricted vector field is
+\begin{equation}\label{eq:center}
+ \dot x=k(s)\nabla H(x)+O(|x|^3),\qquad
+ \dot s=O(|x|^2),\qquad H(x)=x_1x_2x_3 .
+\end{equation}
+The term from differentiating \(\lambda_i(s)\) is \(O(|x|^3)\).
+The remainders are differentiable Taylor remainders in \(x\),
+locally uniform in \(s\).
+
+\section{The basin on the center manifold}
+The set \(x=0\) is a six-dimensional equilibrium manifold. For any
+other orbit converging to a point of this manifold, put \(r=|x|>0\)
+and \(\theta=x/r\in S^2\), the unit sphere. Then
+\(|\dot r|\le K r^2\) for some constant \(K\) on the tail of the
+orbit. Therefore \(r(t)\ge 1/(r(t_0)^{-1}+K(t-t_0))\) for
+\(t\ge t_0\) on this tail, and the new time \(\tau\) with
+\(d\tau/dt=k(s)r\) tends to infinity. With primes for
+\(d/d\tau\), \eqref{eq:center} gives
+\begin{equation}\label{eq:blowup}
+ r'=3r H(\theta)+O(r^2),\qquad
+ \theta'=\nabla_{S^2}H(\theta)+O(r),\qquad
+ s'=O(r).
+\end{equation}
+Here \(\nabla_{S^2}\) is the gradient for the round sphere metric.
+The remainders vanish to order three in \(x\) and are \(C^5\), so Taylor's formula gives a \(C^2\), in particular
+\(C^1\), extension of this vector field across \(r=0\), by allowing signed \(r\) in the formulas.
+
+For such an orbit, \(\theta\) converges to one critical point of
+\(H|_{S^2}\). Indeed, the critical values are finite in number.
+On a sufficiently narrow closed band about any noncritical
+value, the norm of \(\nabla_{S^2}H\) is bounded away from zero.
+For sufficiently large \(\tau\), \(H(\theta(\tau))\) then has
+uniformly positive derivative whenever it is in that band.
+If \(H(\theta(\tau))\) has unequal lower and upper limits,
+a noncritical value between them would have arbitrarily late
+downward crossings. Thus \(H(\theta(\tau))\) converges. A
+noncritical accumulation point of \(\theta\) would give
+arbitrarily late time intervals of a fixed positive length
+with derivative bounded below by a positive constant, since
+the angular speed is bounded and the gradient is bounded away
+from zero near that point. This contradicts convergence of
+\(H(\theta(\tau))\). The accumulation set of the continuous
+spherical path is connected by compactness and the nested
+connected closures of its tails. Since the critical points
+are finite, it is a singleton.
+
+The critical points are the six signed coordinate axes and the
+eight points with all \(|\theta_i|=1/\sqrt{3}\).
+Indeed \(\nabla H=3H\theta\) on the critical locus. At an axis
+the angular Hessian on its two-dimensional tangent plane has
+eigenvalues \(+1,-1\). At a point with all coordinates nonzero,
+write \(\eta\) for the sign of \(H\). After coordinate sign
+changes, the ambient Hessian is \(\eta/\sqrt{3}\) times the
+matrix with zero diagonal and ones off the diagonal, and the
+spherical correction is \(-3H\) times the identity. It follows
+that the angular eigenvalues are both \(-2\eta/\sqrt{3}\).
+Thus for \(\eta=-1\) the angular block has a positive
+eigenvalue, and for \(\eta=1\) the radial eigenvalue
+\(3H(\theta)\) is positive. At an axis the positive angular
+eigenvalue applies. In each case the full linearization of
+\eqref{eq:blowup} at the boundary equilibrium has a positive
+eigenvalue, since it is block triangular in radial, angular
+and \(s\) variables.
+
+On a smaller chart, multiply the \(C^1\) extension by a smooth
+cutoff equal to one near the corresponding boundary patch.
+This gives a complete vector field on
+\(\R\times S^2\times\R^6\). Its time-one map is a \(C^1\)
+diffeomorphism with an eigenvalue of modulus greater than one
+at every boundary equilibrium in the patch. The center-stable
+manifold criterion for such maps \cite[Theorem 29]{bah}
+gives a null set of initial points converging to these
+equilibria. An orbit converging to an equilibrium in the
+patch eventually stays where the cutoff equals one. Taking
+integer-time inverse images under the original desingularized
+flow gives a null set, because its finite-time maps are local
+diffeomorphisms. The polar coordinate map is a diffeomorphism
+for \(r>0\), and \(x=0\) itself is null in the center chart.
+This proves that the basin of \(S\) on \(\mathcal M\) is
+locally null.
+
+\section{Transfer to the factor space}
+We use the following local consequence of the stable spectral
+gap, including its regularity for transferring null sets.
+
+\begin{lemma}\label{lem:tracking}
+For a smooth vector field at an equilibrium with semisimple
+zero eigenvalues and a symmetric strictly negative remaining
+linear block, a sufficiently smooth local center manifold has
+a \(C^1\) local projection onto it, of full rank near the
+equilibrium. On any orbit converging to an equilibrium of the
+same sufficiently small neighborhood, the projected initial
+point gives a center orbit with the same limit, after a smooth
+cutoff outside the neighborhood.
+\end{lemma}
+
+\begin{proof}
+Use linear eigencoordinates and straighten the center graph
+to \(v=0\), writing \(z\) for the center coordinates. After
+a smooth cutoff of the nonlinear terms, the global equations
+are
+\[
+ \dot z=f(z)+R(z,v),\qquad \dot v=Lv+G(z,v).
+\]
+Here \(L\le -\alpha I\) for some \(\alpha>0\).
+The functions \(R,G\) vanish on \(v=0\). The first derivative
+of the full nonlinear part has norm at most
+\(\varepsilon<\alpha/5\), and second derivatives are bounded.
+This follows by shrinking the cutoff about the equilibrium,
+where the nonlinear part has zero first jet. Write
+\(\phi_t\) for the flow of \(f\) and \((z(t),v(t))\) for the
+full orbit. Define
+\(\pi(z(0),v(0))=\lim_{t\to\infty}\phi_{-t}(z(t))\).
+The time derivative inside the limit is
+\(D\phi_{-t}(z(t))R(z(t),v(t))\).
+Since \(\|D\phi_{\pm t}\|\le e^{\varepsilon t}\) and
+\(|v(t)|\le |v(0)|e^{-(\alpha-\varepsilon)t}\), this
+derivative is integrable.
+
+For \(C^1\) regularity, the full flow derivative in the initial
+point is bounded by \(e^{\varepsilon t}\), using the
+nonpositive symmetric linear part. Its \(v\)-component is
+\(O(e^{-(\alpha-2\varepsilon)t})\) on compact sets of initial
+points. This follows from variation of constants, since
+\(D_zG(z,v)=O(|v|)\) and \(\|D_vG\|\le\varepsilon\).
+The second derivative of \(\phi_{-t}\) is
+\(O(e^{2\varepsilon t})\) by its second variational equation.
+Using also \(D_zR(z,v)=O(|v|)\), the initial-point derivative
+of the integrand is \(O(e^{-(\alpha-4\varepsilon)t})\)
+on compact sets. This justifies differentiation under the
+integral. At the equilibrium \(D\pi\) is projection onto
+\(z\), since the nonlinear first jet is zero. Thus \(\pi\)
+is a submersion nearby and is the identity on the center
+graph in these coordinates. The tail of the integral and
+the Lipschitz bound for \(\phi_t\) give
+\(\left|\phi_t(\pi)-z(t)\right|=O(e^{-(\alpha-3\varepsilon)t})\).
+Together with \(v(t)\to0\), this proves the tracking assertion.
+An orbit with a limit inside the region where the cutoff is
+one is eventually tracked by an orbit of the original center
+dynamics.
+\end{proof}
+
+Take each chart inside the region where the cutoff equals one. In each chart, Lemma~\ref{lem:tracking} makes the local basin
+of \(S\) a subset of the inverse image of a center null set.
+The center null set can include all integer-time inverse
+images under the cutoff center flow to allow the tracked
+orbit to enter the chart later. A \(C^1\) submersion pulls
+back a null set to a null set by local product coordinates
+and Fubini's theorem. A countable cover of the rank-one
+positive-semidefinite critical locus by sufficiently small
+charts suffices. Each converging trajectory eventually stays
+in one chart containing its limit, so integer-time inverse
+images under the original factor flow preserve the null
+conclusion. The rank-zero and rank-one possibilities are
+therefore excluded almost everywhere, proving
+Theorem~\ref{thm:main}. Independent \(N(0,\sigma^2)\) entries
+have a joint density for every \(\sigma>0\), which yields
+recovery with probability one for each such \(\sigma\).
+
+
+
+\begin{remark}
+The proof applies to every \(2\times2\) target with singular values \(\mu_1>\mu_2>0\). Write
+\(T=U\diag(\mu_1,\mu_2)V^\top\) with \(U,V\) orthogonal. The linear isometry \((A,B,C)\mapsto(AV,B,U^\top C)\)
+preserves Lebesgue measure and conjugates the two gradient flows, so the target may be taken diagonal. The best
+rank-one approximation is then \(\mu_1e_1e_1^\top\). In the chart of Section~2 the number \(2\) is replaced by
+\(\mu_1\), the quadratic part becomes \(|y|^2/2-(\mu_2/\mu_1)y_2y_3\), which is positive definite because
+\(\mu_2<\mu_1\), and the center term becomes \(-(\mu_2/\mu_1)d_1d_2d_3\), with the same cubic \(H\) after rescaling.
+Sections~3 and~4 do not use the target.
+\end{remark}
+
+\section{Open problems}
+\begin{enumerate}
+\item Targets of size \(n\times n\) with distinct singular values. For \(1\le m<n\) the limits of rank \(m\) are again
+non-strict saddles, and the leading center term should be a product of minors.
+\item Depth \(N\ge4\). Here the center term near the rank-one limits is a product of \(N\) determinants, a monomial of
+degree \(N\) on a sphere of higher dimension.
+\item Gradient descent with a small step size, as in \cite{nrt}.
+\item Repeated singular values, where the best rank-one approximation is not unique.
+\item Quantitative escape: the time spent near the rank-one saddles as \(\sigma\downarrow0\), which governs the
+accuracy well of \cite{gusev}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The source of this paper and the script \texttt{check\_algebra.py} are at
+\url{https://github.com/yspennstate/almost-sure-recovery-in-depth-three-matrix-factorization-of-size-two}. The script
+uses exact rational arithmetic and the Python standard library. It checks the low-order expansion of the loss in the
+chart, the orthogonality and positivity of the projected Gram blocks, the boundary examples, and the angular critical
+points of \(H\); its output is \texttt{CHECK.log}. The proof does not depend on it. The Math Brain records used in this
+work are in the public snapshot~\cite{MathBrainRepo}. No other data were used.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The author thanks Yaroslav Gusev, Eugene Golikov and Dmitry Yarotsky, whose
+paper~\cite{gusev} raises the problem treated here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project and its list of problems, from which the recovery question of Gusev, Golikov and Yarotsky~\cite[Appendix
+B.3]{gusev} was taken in the case of size two. An OpenAI Codex session wrote the proof and the exact-arithmetic script
+\texttt{check\_algebra.py}. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as
+reviewer, checked the proof by hand, checked the cited statements against their sources, and wrote the present text.
+No proof assistant was used. The human author directed and authorized the final release of this paper, stands behind
+every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+\section{Table of symbols}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.65\linewidth}@{}}
+\(A,B,C,P,T,E,F\) & factors, product, target, residual, and loss \\
+\(e_1,e_2,I_2\) & coordinate vectors and order-two identity \\
+\(D,\nabla,\|\cdot\|_F\) & derivative, gradient, and Frobenius norm \\
+\(s,y,d,p\) & tangential coordinates, product offsets, determinants, \(P_{22}\) \\
+\(S,\mathcal M,h\) & rank-one equilibrium locus, center manifold, its graph \\
+\(\lambda_i,x,k,H\) & inverse metric entries, scaled determinants, coefficient, cubic \\
+\(t,\tau,r,\theta,S^2,\eta\) & times, radius, angle, sphere, sign of the angular cubic \\
+\(z,v,L,\alpha,\varepsilon\) & center and stable coordinates, block, decay rate, cutoff bound \\
+\(f,R,G,\phi_t,\pi\) & cutoff center field, couplings, center flow, projection \\
+\(\sigma\) & Gaussian entry standard deviation
+\end{tabular}
+\begin{thebibliography}{9}
+\bibitem{bah} B. Bah, H. Rauhut, U. Terstiege, and M. Westdickenberg,
+\emph{Learning deep linear neural networks: Riemannian gradient flows and
+convergence to global minimizers}, Information and Inference 11 (2022).
+Theorem numbering follows \href{https://arxiv.org/html/1910.05505}{arXiv:1910.05505v5}.
+\bibitem{achour} E. M. Achour, F. Malgouyres, and S. Gerchinovitz,
+\emph{The loss landscape of deep linear neural networks: a second-order
+analysis}, \href{https://jmlr.org/papers/v25/23-0493.html}{JMLR 25(242)} (2024).
+\bibitem{gusev} Y. Gusev, E. Golikov, and D. Yarotsky,
+\emph{The Accuracy Well: Nonmonotone Accuracy Dynamics at Vanishing
+Initialization}, \href{https://arxiv.org/html/2610.20439}{arXiv:2610.20439} (2026).
+\bibitem{carr} J. Carr, \emph{Applications of Centre Manifold Theory},
+\href{https://doi.org/10.1007/978-1-4612-5929-9}{Applied Mathematical Sciences 35}, Springer (1981).
+\bibitem{nrt} G. M. Nguegnang, H. Rauhut, and U. Terstiege, \emph{Convergence of gradient descent for learning
+linear neural networks}, Advances in Continuous and Discrete Models (2024), \href{https://doi.org/10.1186/s13662-023-03797-x}{doi:10.1186/s13662-023-03797-x};
+\href{https://arxiv.org/abs/2108.02040}{arXiv:2108.02040}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}

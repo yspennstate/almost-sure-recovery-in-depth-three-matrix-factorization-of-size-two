@@ -1,0 +1,7 @@
+Seed 1005. All coefficient identities use exact rational arithmetic.
+Rank-one triples: 2 specified, 64 seeded.
+Directions per triple: 3 general and projected kernel probes.
+Hessian and cubic identities: pass, with 153 nonzero cubic probes.
+Projected Gram orthogonality and positivity, and nonsingular Gram example: pass.
+Zero, rank-zero strict, three rank-one strict, singular-target and invariant-curve cases: pass.
+Angular boundary checks: 6 signed axes (by permutation) and 8 signed diagonals: pass.

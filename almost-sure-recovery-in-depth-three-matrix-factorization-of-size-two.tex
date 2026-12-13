@@ -44,7 +44,12 @@ For Lebesgue-almost every initial triple, its Euclidean gradient flow for
 Bah, Rauhut, Terstiege and Westdickenberg prove that the factors converge and that, for almost every initialization,
 the limiting product is a global minimizer of the loss restricted to the matrices of its limiting rank
 \cite[Theorems 5 and 39]{bah}. For two factors the limiting rank is maximal; for three or more they conjecture that
-it is maximal for almost every initialization and leave this open \cite[Section 6]{bah}. Nguegnang, Rauhut and
+it is maximal for almost every initialization and leave this open \cite[Section 6]{bah}. Chitour, Liao and Couillet
+state the overfitting conjecture, that for almost all data and initializations gradient descent on a linear network
+converges to a global minimum, prove convergence to critical points for every depth, and prove the conjecture for
+networks with one hidden layer \cite{clc}. Arora, Cohen, Golowich and Hu prove convergence of gradient descent to a
+global minimum for deep linear networks from approximately balanced initializations with a positive deficiency
+margin \cite{acgh}. Nguegnang, Rauhut and
 Terstiege prove the corresponding statements for gradient descent, again with a limiting rank that is not determined
 for three or more factors \cite{nrt}. When one layer has a single neuron, so that the limiting rank is at most one,
 Eftekhari identifies initializations from which gradient flow converges to a global minimizer \cite{eftekhari}.
@@ -426,6 +431,12 @@ analysis}, \href{https://jmlr.org/papers/v25/23-0493.html}{JMLR 25(242)} (2024).
 \bibitem{gusev} Y. Gusev, E. Golikov, and D. Yarotsky,
 \emph{The Accuracy Well: Nonmonotone Accuracy Dynamics at Vanishing
 Initialization}, \href{https://arxiv.org/html/2610.20439}{arXiv:2610.20439} (2026).
+\bibitem{acgh} S. Arora, N. Cohen, N. Golowich, and W. Hu, \emph{A convergence analysis of gradient descent for deep
+linear neural networks}, arXiv:1810.02281, 2018.
+
+\bibitem{clc} Y. Chitour, Z. Liao, and R. Couillet, \emph{A geometric approach of gradient descent algorithms in linear
+neural networks}, Math. Control Relat. Fields 13 (2023), 918--945; arXiv:1811.03568.
+
 \bibitem{carr} J. Carr, \emph{Applications of Centre Manifold Theory},
 \href{https://doi.org/10.1007/978-1-4612-5929-9}{Applied Mathematical Sciences 35}, Springer (1981).
 \bibitem{eftekhari} A. Eftekhari, \emph{Training linear neural networks: non-local convergence and complexity results}, \href{https://arxiv.org/abs/2002.09852}{arXiv:2002.09852}, 2020.

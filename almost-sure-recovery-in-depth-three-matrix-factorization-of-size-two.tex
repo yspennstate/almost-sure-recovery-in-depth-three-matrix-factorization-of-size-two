@@ -46,7 +46,9 @@ the limiting product is a global minimizer of the loss restricted to the matrice
 \cite[Theorems 5 and 39]{bah}. For two factors the limiting rank is maximal; for three or more they conjecture that
 it is maximal for almost every initialization and leave this open \cite[Section 6]{bah}. Nguegnang, Rauhut and
 Terstiege prove the corresponding statements for gradient descent, again with a limiting rank that is not determined
-for three or more factors \cite{nrt}. Achour, Malgouyres and Gerchinovitz characterize which critical points are
+for three or more factors \cite{nrt}. When one layer has a single neuron, Eftekhari identifies the initializations from which gradient flow converges to a global minimizer \cite{eftekhari}, and Chen, Lin
+and Zhang describe the limit of every trajectory in that setting \cite{chen}; there the limiting rank is at
+most one. Achour, Malgouyres and Gerchinovitz characterize which critical points are
 global minimizers, strict saddles and non-strict saddles, and exhibit large sets of non-strict saddles \cite{achour};
 these are the points at which the strict-saddle argument gives no information. Gusev, Golikov and Yarotsky study
 gradient flow from the initialization \(W_\ell(0)=\sigma G_\ell\) with independent standard Gaussian entries, prove
@@ -419,6 +421,8 @@ analysis}, \href{https://jmlr.org/papers/v25/23-0493.html}{JMLR 25(242)} (2024).
 Initialization}, \href{https://arxiv.org/html/2610.20439}{arXiv:2610.20439} (2026).
 \bibitem{carr} J. Carr, \emph{Applications of Centre Manifold Theory},
 \href{https://doi.org/10.1007/978-1-4612-5929-9}{Applied Mathematical Sciences 35}, Springer (1981).
+\bibitem{eftekhari} A. Eftekhari, \emph{Training linear neural networks: non-local convergence and complexity results}, \href{https://arxiv.org/abs/2002.09852}{arXiv:2002.09852}, 2020.
+\bibitem{chen} K. Chen, D. Lin, and Z. Zhang, \emph{Global convergence analysis of deep linear networks with a one-neuron layer}, \href{https://arxiv.org/abs/2201.02761}{arXiv:2201.02761}, 2022.
 \bibitem{nrt} G. M. Nguegnang, H. Rauhut, and U. Terstiege, \emph{Convergence of gradient descent for learning
 linear neural networks}, Advances in Continuous and Discrete Models (2024), \href{https://doi.org/10.1186/s13662-023-03797-x}{doi:10.1186/s13662-023-03797-x};
 \href{https://arxiv.org/abs/2108.02040}{arXiv:2108.02040}.
